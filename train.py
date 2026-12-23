@@ -128,7 +128,8 @@ def main():
               f"val acc {acc:.3f}  val QWK {kappa:.3f}  ({time.time() - t0:.0f}s)")
         if kappa > best:
             best = kappa
-            torch.save({"model_state_dict": model.state_dict(), "kappa": kappa}, args.out)
+            # float(): a NumPy scalar here makes torch>=2.6 refuse to load the file by default
+            torch.save({"model_state_dict": model.state_dict(), "kappa": float(kappa)}, args.out)
             print(f"  saved {args.out}")
     print(f"best validation QWK: {best:.3f}")
 
