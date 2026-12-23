@@ -77,8 +77,6 @@ Per-grade performance:
 | Severe | 0.487 | 0.487 | 0.487 | 39 |
 | Proliferative | 0.707 | 0.492 | 0.580 | 59 |
 
-![Confusion matrix on the validation split](docs/confusion_matrix.png)
-
 Collapsing the grades into "referable" (Moderate or worse) against "non-referable", the confusion matrix gives a sensitivity of 91.3% (272 of 298) and a specificity of 94.7% (412 of 435).
 
 **Reading the results.** The model is strong on the large classes. Most errors are to a neighbouring grade, and the weakest grades are the rare ones: Severe and Proliferative recall are both below 50%. 25 of the 59 Proliferative images were predicted as Mild or Moderate, which is the clinically costly direction of error.
@@ -96,8 +94,6 @@ retina-guard/
 │   └── prevention.py      Progression analysis and recommendations
 ├── tests/
 │   └── test_pipeline.py   Tests for each module
-├── docs/
-│   └── confusion_matrix.png
 ├── .streamlit/
 │   └── config.toml        Theme and toolbar settings
 ├── train.py               Fine-tune EfficientNet-B3 on APTOS 2019
